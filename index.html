@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birbiriniz ile Uyumlu Musunuz? - Çift Uyum Testi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); }
+        .card-shadow { box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .letter-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin-right: 12px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Ana Başlık -->
+        <div class="text-center mb-8">
+            <div class="text-2xl md:text-3xl font-black text-white mb-2 tracking-wider">İLİŞKİ ÖLÇER</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">💕 Birbiriniz ile Uyumlu Musunuz?</h1>
+            <p class="text-xl text-white opacity-90">50 soruyla çift uyumunuzu keşfedin - Alfabetik analiz sistemi!</p>
+        </div>
+
+        <!-- Başlangıç Ekranı -->
+        <div id="startScreen" class="max-w-2xl mx-auto bg-white rounded-3xl card-shadow p-8 text-center fade-in">
+            <div class="text-6xl mb-6">💑</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Çift Uyum Testine Hoş Geldiniz!</h2>
+            <p class="text-gray-600 mb-8 text-lg">50 özel soruyla ilişkinizdeki uyumu analiz edeceğiz. Her soruya aynı harfi seçerseniz o konuda uyumlusunuz demektir. Sonunda alfabetik uyum yüzdelerinizi göreceksiniz!</p>
+            <div class="bg-blue-50 p-4 rounded-xl mb-6">
+                <h3 class="font-bold text-blue-800 mb-2">📋 Nasıl Çalışır?</h3>
+                <p class="text-blue-700 text-sm">• Her soru için A, B, C, D, E seçenekleri var<br>• İkiniz de aynı harfi seçerseniz o konuda uyumlusunuz<br>• Sonunda hangi harflerde ne kadar uyumlu olduğunuzu göreceksiniz<br>• Uyumlu olduğunuz seçenekle ilgili özel müzik listesini de testimizin sonunda aşağıda göreceksiniz 🎵</p>
+                
+                <div class="mt-4 p-3 bg-white rounded-lg border-l-4 border-blue-400">
+                    <h4 class="font-bold text-blue-800 text-sm mb-2">🎯 Sonuçları Nasıl Kullanacaksınız?</h4>
+                    <p class="text-blue-700 text-xs leading-relaxed">
+                        <strong>1.</strong> Kendi şıkkınızı ve yüzdelik sayınızı öğrenin<br>
+                        <strong>2.</strong> Testi sevgilinize gönderin, o da çözsün<br>
+                        <strong>3.</strong> Onun en fazla çıkan şıkkını ve sayısını öğrenin<br>
+                        <strong>4.</strong> Eğer aynı şıkkı yoğunlukla seçmediyseniz, ikinizin de kendi şıklarınızdaki değer sayılarını birbirinden çıkartın<br>
+                        <strong>5.</strong> O sayılara ve şıklara göre müzik menüsünden hangi şarkının sizin için hazırlandığını bulun<br>
+                        <strong>6.</strong> Sonucu sosyal medyada paylaşın! 🎵✨
+                    </p>
+                </div>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded-xl mb-6 border-l-4 border-yellow-400">
+                <p class="text-yellow-800 text-sm text-center">💛 Derin bir nefes alın, acele etmeden ilişkinizi test edin</p>
+            </div>
+            <button onclick="startTest()" class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-8 py-4 rounded-full text-xl font-semibold hover:from-pink-600 hover:to-red-600 transform hover:scale-105 transition-all duration-300 pulse-animation">
+                Teste Başlayalım! ✨
+            </button>
+            <div class="mt-6 bg-white bg-opacity-90 backdrop-blur-sm rounded-xl p-4 border border-gray-200">
+                <p class="text-gray-800 text-center font-medium">
+                    📱 Test sonucu paylaşım yaparken <strong>@iliskiolcer</strong> Instagram hesabımızı etiketlemeyi lütfen unutmayın!
+                </p>
+            </div>
+        </div>
+
+        <!-- Soru Ekranı -->
+        <div id="questionScreen" class="max-w-2xl mx-auto bg-white rounded-3xl card-shadow p-8 hidden fade-in">
+            <div class="mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm font-semibold text-gray-500">SORU <span id="currentQ">1</span>/50</span>
+                    <span class="text-sm font-semibold text-red-600"><span id="progress">2</span>% Tamamlandı</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="progressBar" class="bg-gradient-to-r from-pink-500 to-red-500 h-3 rounded-full transition-all duration-500" style="width: 2%"></div>
+                </div>
+            </div>
+            
+            <h3 id="questionText" class="text-2xl font-bold text-gray-800 mb-8 text-center"></h3>
+            
+            <div id="optionsContainer" class="space-y-4">
+                <!-- Seçenekler buraya gelecek -->
+            </div>
+        </div>
+
+        <!-- Sonuç Ekranı -->
+        <div id="resultScreen" class="max-w-4xl mx-auto bg-white rounded-3xl card-shadow p-8 hidden fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">🎉 Uyum Analizi Tamamlandı!</h2>
+                <p class="text-gray-600">İşte çift uyumunuzun alfabetik analizi:</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Alfabetik Uyum Yüzdeleri -->
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Alfabetik Uyum Yüzdeleri</h3>
+                    <div id="letterPercentages" class="space-y-3">
+                        <!-- Yüzdeler buraya gelecek -->
+                    </div>
+                </div>
+                
+                <!-- Genel Uyum Skoru -->
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">💯 Genel Uyum Skoru</h3>
+                    <div class="bg-gradient-to-br from-pink-50 to-red-50 rounded-2xl p-6">
+                        <!-- Kendi Sonucunuz -->
+                        <div class="text-center mb-6">
+                            <div class="text-sm font-semibold text-gray-600 mb-2">👤 Sizin Sonucunuz</div>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-xs text-gray-500 mb-1">Adınız:</label>
+                                    <input type="text" placeholder="" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-pink-500">
+                                </div>
+                                <div>
+                                    <div id="overallScore" class="text-3xl font-bold text-red-600">0%</div>
+                                </div>
+                            </div>
+                            <div id="compatibilityLevel" class="text-lg font-semibold text-gray-700 mb-2">Uyum Seviyesi</div>
+                            <div id="compatibilityMessage" class="text-sm text-gray-600 mb-4">Uyum mesajı</div>
+                        </div>
+                        
+                        <!-- Sevgilinin Sonucu -->
+                        <div class="border-t border-gray-200 pt-4">
+                            <div class="text-center">
+                                <div class="text-sm font-semibold text-gray-600 mb-3">💕 Sevgilinizin Sonucu</div>
+                                <div class="text-xs text-gray-500 mb-3">Sevgiliniz testi tamamladıktan sonra aşağıdaki bilgileri doldurun:</div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">Sevgilinizin Adı:</label>
+                                        <input type="text" placeholder="" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-pink-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-500 mb-1">Sevgilinizin Yüzdesi:</label>
+                                        <input type="text" placeholder="" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-pink-500">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 bg-white bg-opacity-90 backdrop-blur-sm rounded-xl p-3 border border-gray-200">
+                        <p class="text-gray-800 text-center text-xs font-medium">
+                            📱 Instagram'da paylaşım yaparken lütfen <strong>@iliskiolcer</strong> etiketiyle bizi de etiketlemeyi lütfen unutmayınız!
+                        </p>
+                    </div>
+                    
+                    <div class="mt-3 bg-blue-50 rounded-xl p-3 border border-blue-200">
+                        <p class="text-blue-800 text-center text-xs font-medium">
+                            💡 <strong>Paylaşım İpucu:</strong> Bu bölümü doldurup ekran görüntüsü alarak sosyal medyada paylaşabilirsiniz!
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h4 class="font-bold text-gray-700 mb-3">🔍 En Uyumlu Olduğunuz Konular:</h4>
+                        <div id="topMatches" class="space-y-2">
+                            <!-- En uyumlu konular buraya gelecek -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Müzik Önerileri Bölümü -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">🎵 Baskın Tipiniz İçin Müzik Rehberi</h3>
+                    <div id="musicRecommendations" class="bg-purple-50 p-6 rounded-2xl border-l-4 border-purple-400">
+                        <!-- Müzik önerileri buraya gelecek -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button onclick="restartTest()" class="bg-gradient-to-r from-green-500 to-teal-600 text-white py-3 px-6 rounded-full font-semibold hover:from-green-600 hover:to-teal-700 transition-all duration-300">
+                        🔄 Yeniden Test Et
+                    </button>
+                    <button onclick="shareResult()" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white py-3 px-6 rounded-full font-semibold hover:from-purple-600 hover:to-pink-700 transition-all duration-300">
+                        📱 Sonucu Paylaş
+                    </button>
+                    <button onclick="showDetailedAnalysis()" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 px-6 rounded-full font-semibold hover:from-blue-600 hover:to-indigo-700 transition-all duration-300">
+                        📈 Detaylı Analiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Evlendiğinizde ilk büyük tartışmanızda olaylara karşı tepkiniz ne olurdu?",
+                options: [
+                    "A) Alttan alıp onu sakinleştiririm",
+                    "B) Haklıysam sonuna kadar diretirim",
+                    "C) Susarım hiç konuşmam 2-3 gün küserim",
+                    "D) Yataklarımızı ayırırım",
+                    "E) Evi terk ederim, sakinleşince eve geri dönerim"
+                ]
+            },
+            {
+                question: "Evlendiniz ve iki tane çocuğunuz var. Bir gün market alışverişinden dönerken Eşinizi yolda bir arabanın içinde karşı cins birisiyle gittiğini görüyorsunuz. Ve akşam eve eşiniz geldiğinde ona ne derdiniz?",
+                options: [
+                    "A) İlk önce uzun uzun gözlerine bakardım. Bir iç çekerdim ve susardım.",
+                    "B) Bugün neredeydin? diye sorardım.",
+                    "C) Allah belanı versin. O arabadaki kişi kimdi derdim.",
+                    "D) Çocuklarımı alıp annemin evine giderdim.",
+                    "E) Hiç akşama beklemezdim. O arabayı gördüğüm yerde taşı alıp camına doğru atardım. Bütün bildiğim küfürleri de ederdim."
+                ]
+            },
+            {
+                question: "Bir ilişkinin uzun süre devam edebilmesi için sence en önemli kriter nedir?",
+                options: [
+                    "A) Güven – Karşılıklı dürüstlük ve sadakat",
+                    "B) İletişim – Duyguların, sorunların ve beklentilerin açıkça paylaşılması",
+                    "C) Saygı – Fikir ayrılıklarında bile birbirine değer vermek",
+                    "D) Uyum – Ortak yaşam tarzı, hedefler ve değerler",
+                    "E) Sevgi & Tutku – Duygusal bağın ve çekimin devam etmesi"
+                ]
+            },
+            {
+                question: "Evlendiğinizde özel aile sorunlarınızı kimlerle paylaşırsınız?",
+                options: [
+                    "A) Kimseyle paylaşmam. Eşimle kendi aramızda kalır",
+                    "B) Özel arkadaşlarım ile bazı bilgileri paylaşabilirim",
+                    "C) Annem ile her konuyu konuşurum",
+                    "D) Bazı konularda belki dışarıya bir şeyler kaçırabilirim. Tek başıma zorlanabilirim çünkü",
+                    "E) Babam ile her konuyu mutlaka konuşurum"
+                ]
+            },
+            {
+                question: "İdeal bir akşam nasıl geçirilir?",
+                options: [
+                    "A) Evde film izleyerek sakin bir akşam",
+                    "B) Dışarıda yemek yiyip eğlence mekanlarında",
+                    "C) Arkadaşlarla sosyal aktiviteler",
+                    "D) Spor yaparak aktif zaman geçirme",
+                    "E) Kitap okuyarak veya sanat etkinlikleri"
+                ]
+            },
+            {
+                question: "Sevgiliyken sevgiliniz yurt dışında çalışması gerekiyor ve iş gereği 6 ay boyunca kendi ülkenizden uzakta kalacak, bu konuya hakkında bakışınız ne olur?",
+                options: [
+                    "A) 6 ay benim için uzun bir süre gitmemesini isterdim",
+                    "B) İlk önce hiçbir şey söylemem, onun düşüncelerini öğrenmek isterim. Eğer gitmek istiyorsa ama içten içe alınırım",
+                    "C) Ben onu sevdiğim için mesafe benim için önemli değil, ben onun 6 ay boyunca işini bitirip gelmesini beklerim",
+                    "D) Ben uzak ilişkiye insana değilim maalesef, gideceği takdirde ayrılacağımı söylerim",
+                    "E) Beni de götür derim"
+                ]
+            },
+            {
+                question: "Evlendiğinizde çocuğunuzun olmayacağını öğrendiğinizde ne yapardınız?",
+                options: [
+                    "A) Önemli değil, ilişkime devam ederim",
+                    "B) İlişkimi düşünürüm",
+                    "C) Ailem ile konuyu açıp fikir alırım",
+                    "D) Evlat edinip hayata devam ederim",
+                    "E) Ayrılırım"
+                ]
+            },
+            {
+                question: "Tatil planları nasıl olmalı?",
+                options: [
+                    "A) Sakin sahil tatili, dinlenmek",
+                    "B) Macera dolu seyahatler, keşif",
+                    "C) Kültürel geziler, müze ve tarihi yerler",
+                    "D) Doğa kampları, trekking, outdoor",
+                    "E) Şehir turları, alışveriş ve eğlence"
+                ]
+            },
+            {
+                question: "Sevgiliniz telefonunun şifresini vermek istemezse tepkiniz ne olurdu?",
+                options: [
+                    "A) Çok kızardım ve öğrenmek isterdim",
+                    "B) Önemli değil canım derdim, geçerdim ama o benim şifremi de biliyordur bu arada",
+                    "C) Gizlice, sinsice öğrenirim ve arada telefonunu kurcalarım",
+                    "D) Eğer vermez ise güvenimi sarsar ve ayrılığa kadar giderdim",
+                    "E) O zaman ben de ona şifremi vermezdim"
+                ]
+            },
+            {
+                question: "Para harcama konusunda yaklaşımınız?",
+                options: [
+                    "A) Çok dikkatli, her kuruşu hesaplarım",
+                    "B) Dengeli, gerekli harcamalar yaparım",
+                    "C) Cömert, sevdiklerime harcamaktan çekinmem",
+                    "D) Yatırım odaklı, geleceği düşünürüm",
+                    "E) Spontane, anın keyfini yaşarım"
+                ]
+            },
+            {
+                question: "Arkadaş çevreniz nasıl olmalı?",
+                options: [
+                    "A) Küçük ama samimi çevre",
+                    "B) Geniş ve çeşitli arkadaş grubu",
+                    "C) Aile odaklı, yakın akrabalar",
+                    "D) İş ve kariyer odaklı network",
+                    "E) Hobi ve ilgi alanı temelli arkadaşlıklar"
+                ]
+            },
+            {
+                question: "Aldatıldığınızda, şüphelendiğinizde ne yapardınız?",
+                options: [
+                    "A) Ona güveniyorum, asla şüphe etmem",
+                    "B) Biraz mesajlarına, arama kayıtlarına kontrol edip bakarım, dayanamam",
+                    "C) Arkadaşlarımla konuyu açıp fikir alışverişi yaparım",
+                    "D) Sinek küçüktür, mide bulandırır, hemen ayrılırdım",
+                    "E) Onu gizlice takip ederim"
+                ]
+            },
+            {
+                question: "Sevgiliniz basit bir sebepten dolayı bir gün sizden ayrılmak isterse cevabınız ne olurdu?",
+                options: [
+                    "A) Hayır. Senden asla ayrılamam. İlişkimi düzeltmeye çalışırım",
+                    "B) Mantıklı bir sebep ise kabul ederim",
+                    "C) Arkadaşlarımı araya sokarım, ayrılmam",
+                    "D) Zorlamalarıma rağmen kabul etmiyorsa vazgeçerim",
+                    "E) Zamana bırakalım derim"
+                ]
+            },
+            {
+                question: "Birisiyle yeni tanıştığınız arkadaş ortamında, daha sonrasında ilişkiniz ufak tefek başladı. Tam her şey güzel gider derken 'aradığım kişi bu' demişken, bir öğreniyorsunuz ki bu kişi meğersem birisiyle evli. Ve siz bunu ona sorduğunuzda ayrılacağını, boşanacağını söyleyip sizden sakladığını söylüyor. Bu konuda tepkiniz ne olurdu?",
+                options: [
+                    "A) Bir daha benimle asla görüşmemesini söylerdim",
+                    "B) Acaba ayrılabilir mi? Eski eşinden gerçekten ayrılacak mı diye bir düşünüp bir süre vermek isterdim",
+                    "C) Kararsız kalırdım. Arkadaşlarımla bu konuda biraz fikir alışverişi yapardım",
+                    "D) Benim için evli veya bekar olması çok önemli değil",
+                    "E) Senin kalıbına tüküreyim derdim ve def ederdim"
+                ]
+            },
+            {
+                question: "Sevgilinizden 3-4 saat boyunca haber alamazsanız ne yapardınız?",
+                options: [
+                    "A) Direkt ağzına sıçardım",
+                    "B) Aman boşver, ben de aramaz sormam",
+                    "C) Merak ederim, ben hemen yazarım",
+                    "D) Ulaşamazsam polisi bile ararım",
+                    "E) Arkadaşına ulaşırım, oradan bilgi alırım"
+                ]
+            },
+            {
+                question: "Ev düzeni ve temizlik konusunda?",
+                options: [
+                    "A) Her şey yerli yerinde, çok düzenli",
+                    "B) Genel olarak temiz ama esnek",
+                    "C) Yaşanabilir seviyede, fazla takılmam",
+                    "D) Minimalist, az eşya çok düzen",
+                    "E) Yaratıcı karmaşa, sanatsal düzensizlik"
+                ]
+            },
+            {
+                question: "Sevgilinizden şiddet görürseniz ne yaparsınız?",
+                options: [
+                    "A) Direkt ayrılırım",
+                    "B) Ben de ona şiddet uygularım",
+                    "C) Polisi arayıp uzaklaştırma aldırırım",
+                    "D) Canı sağ olsun önemli değil derim",
+                    "E) İlişkimi tekrar bir sorgularım"
+                ]
+            },
+            {
+                question: "İletişim tarzınız nasıl?",
+                options: [
+                    "A) Sakin ve düşünceli konuşurum",
+                    "B) Açık sözlü ve direkt olurum",
+                    "C) Empatik ve anlayışlı yaklaşırım",
+                    "D) Mantıklı ve çözüm odaklı",
+                    "E) Esprili ve eğlenceli sohbet ederim"
+                ]
+            },
+            {
+                question: "Çocuk sahibi olma konusunda?",
+                options: [
+                    "A) Kesinlikle istiyorum, aile kurmak önemli",
+                    "B) İstiyorum ama zamanı gelince",
+                    "C) Kararsızım, duruma göre karar veririm",
+                    "D) İstemiyorum, kariyer odaklıyım",
+                    "E) Hiç düşünmedim, şimdilik günü yaşıyorum"
+                ]
+            },
+            {
+                question: "Stresle başa çıkma yönteminiz?",
+                options: [
+                    "A) Yalnız kalıp düşünmeyi tercih ederim",
+                    "B) Sevdiklerimle konuşarak rahatlırım",
+                    "C) Spor yaparak stresi atarım",
+                    "D) Müzik dinler, sanatla ilgilenirim",
+                    "E) Alışveriş yapar, kendimi şımartırım"
+                ]
+            },
+            {
+                question: "Yemek tercihleri ve beslenme?",
+                options: [
+                    "A) Ev yemekleri, sağlıklı beslenme",
+                    "B) Restoran ve dışarıda yemek",
+                    "C) Fast food, pratik çözümler",
+                    "D) Vegan/vejetaryen, bilinçli beslenme",
+                    "E) Deneysel, farklı mutfaklar"
+                ]
+            },
+            {
+                question: "Sevgiliniz bir gün bir arkadaşının düğüne gitti tek başına ve topluluk fotoğraf çektirdi ama fotoğrafta yanında karşı cinsten birisi duruyor ve baya da ona karşı samimi el sarılma hareketi de yapmış, yakın bir fotoğraf çektirmiş. Bu konuda düşünceniz nelerdir?",
+                options: [
+                    "A) Kıskanırım ve çok yakın olmalarını istemem",
+                    "B) Hesabını sorarım ve ona o eli omuzuna atmasının bu kadar samimiyetin nereden geldiğini sorarım",
+                    "C) Çok fazla takılmam, olabilir. Ben öyle çok detaycı biri değilim",
+                    "D) Fotoğrafı gördüğüm an telefona sarılır, onu ararım. Kim o diye sorarım",
+                    "E) Hiçbir şey söylemem, kenara not alırım"
+                ]
+            },
+            {
+                question: "Teknoloji kullanımı konusunda?",
+                options: [
+                    "A) Minimal kullanım, gerektiği kadar",
+                    "B) Güncel teknoloji takipçisi",
+                    "C) Sosyal medya aktif kullanıcısı",
+                    "D) İş ve verimlilik odaklı kullanım",
+                    "E) Oyun ve eğlence amaçlı kullanım"
+                ]
+            },
+            {
+                question: "Evlendiniz, her şey güzel gidiyor. Sevgiliniz, yani eşiniz işten ayrıldı. İsteyerek de çalışmıyor, bütün yükü size yıktı. Ne yapardınız?",
+                options: [
+                    "A) Kabul etmem, birlikte çalışırız isterim",
+                    "B) Önemli değil, eve ben bakarım",
+                    "C) Kısa bir süreliğine izin veririm",
+                    "D) Çalışmıyorsa o zaman tutumluluk pintilik yaparım. Ona hiçbir şey harcatmam. Hayatını zindan ederim",
+                    "E) O zaman ben de işten çıkarım. Hadi bakalım Hodri Meydan"
+                ]
+            },
+            {
+                question: "Müzik zevkiniz nasıl?",
+                options: [
+                    "A) Klasik müzik, sanat müziği",
+                    "B) Pop müzik, güncel hit'ler",
+                    "C) Rock, alternatif müzik",
+                    "D) Caz, blues, enstrümantal",
+                    "E) Elektronik, dans müziği"
+                ]
+            },
+            {
+                question: "Sevgilinizin akşam tek başına karşı cins ile bir yere çıkmasına izin verir misiniz?",
+                options: [
+                    "A) Asla izin vermem",
+                    "B) Aman çıksın bir şey olmaz. Ne bok yerse yesin",
+                    "C) Çıkmasına izin verip gizlice onu takip ederim",
+                    "D) Ben de aynısını yaparım. Ben de akşam biriyle dışarı çıkarım o zaman aynı gün",
+                    "E) Eğer ben tanıyorsam izin veririm"
+                ]
+            },
+            {
+                question: "Sevgilinizle güzel bir ilişki giderken ailevi sebeplerden dolayı anlaşmazlık olduğunda ikiniz de birbirinizi sevdiğiniz halde ayrılmanız gerekseydi olgunlukla ayrılabilir miydiniz?",
+                options: [
+                    "A) Bu konuda uzunca bir düşünürdüm",
+                    "B) Kolay kolay vazgeçen biri değilim. Ailemle onun ailesinin arasındaki sorunları çözmeye çalışırdım",
+                    "C) Aileleri karşıma alırdım. Sevgilimle ayrılmazdım",
+                    "D) Bazen ayrılmak da kaderdendir deyip severek ayrılırdım",
+                    "E) Ailelerin konusu çok önemli ve hassas olduğu için aileler uyuşmuyorsa bu ilişki olmaz der ayrılırdım"
+                ]
+            },
+            {
+                question: "Sevgiliniz ailenizden uzak, il dışında yaşamak isterse ne yapardınız?",
+                options: [
+                    "A) Olumlu karşılar, tabii ki aşkım der, kabul ederdim",
+                    "B) Bulunduğum ilden ayrılmazdım",
+                    "C) Onun istediği değil, kendi istediğim şehire gidelim diye onu ikna etmeye çalışırdım",
+                    "D) Aileme danışıp ilk önce onların fikrini alırdım",
+                    "E) Ayrılırım da asla gitmem başka bir yere"
+                ]
+            },
+            {
+                question: "Spor ve fiziksel aktivite?",
+                options: [
+                    "A) Düzenli spor yaparım, fitness",
+                    "B) Doğa sporları, outdoor aktiviteler",
+                    "C) Takım sporları, sosyal spor",
+                    "D) Yoga, pilates, zihin-beden uyumu",
+                    "E) Spor yapmam, hareketsiz yaşam"
+                ]
+            },
+            {
+                question: "Kariyer hedefleriniz?",
+                options: [
+                    "A) İstikrarlı iş, güvenli gelir",
+                    "B) Hızlı yükselme, başarı odaklı",
+                    "C) Yaratıcı işler, sanat ve tasarım",
+                    "D) Sosyal fayda, insanlara yardım",
+                    "E) Girişimcilik, kendi işimi kurma"
+                ]
+            },
+            {
+                question: "Alışveriş alışkanlıklarınız?",
+                options: [
+                    "A) Planlı alışveriş, liste yaparım",
+                    "B) İhtiyaç odaklı, pratik alışveriş",
+                    "C) Kalite odaklı, marka tercih ederim",
+                    "D) Ekonomik, indirim takipçisi",
+                    "E) Spontane, gördüğümü alırım"
+                ]
+            },
+            {
+                question: "Sosyal medya kullanımınız?",
+                options: [
+                    "A) Çok az kullanırım, pasif takip",
+                    "B) Düzenli paylaşım yaparım",
+                    "C) Sadece arkadaşlarla iletişim",
+                    "D) İş ve network amaçlı kullanım",
+                    "E) Sürekli aktif, trend takipçisi"
+                ]
+            },
+            {
+                question: "Hediye verme tarzınız?",
+                options: [
+                    "A) Pratik ve kullanışlı hediyeler",
+                    "B) Kişisel ve anlamlı hediyeler",
+                    "C) Pahalı ve gösterişli hediyeler",
+                    "D) El yapımı, özel hazırlanmış",
+                    "E) Deneyim hediyeleri, aktiviteler"
+                ]
+            },
+            {
+                question: "Tartışma ve anlaşmazlık durumunda?",
+                options: [
+                    "A) Sakin kalır, mantıklı çözüm ararım",
+                    "B) Açık konuşur, derdimi anlatırım",
+                    "C) Uzlaşma odaklı, orta yol bulurum",
+                    "D) Sessiz kalır, geçmesini beklerim",
+                    "E) Duygusal tepki veririm, tartışırım"
+                ]
+            },
+            {
+                question: "Gelecek planları konusunda?",
+                options: [
+                    "A) Detaylı planlar yapar, adım adım ilerlerim",
+                    "B) Genel hedefler belirler, esnek kalırım",
+                    "C) Günü yaşar, fazla plan yapmam",
+                    "D) Büyük hayaller kurar, risk alırım",
+                    "E) Duruma göre karar verir, adaptasyon"
+                ]
+            },
+            {
+                question: "Ev dekorasyonu tercihiniz?",
+                options: [
+                    "A) Minimalist, sade ve düzenli",
+                    "B) Modern, şık ve fonksiyonel",
+                    "C) Klasik, geleneksel tarz",
+                    "D) Bohem, renkli ve yaratıcı",
+                    "E) Vintage, nostaljik eşyalar"
+                ]
+            },
+            {
+                question: "Sağlık ve yaşam tarzı?",
+                options: [
+                    "A) Çok dikkatli, düzenli check-up",
+                    "B) Sağlıklı beslenme ve spor",
+                    "C) Doğal yaşam, organik ürünler",
+                    "D) Genel olarak sağlıklı yaşarım",
+                    "E) Fazla takılmam, keyifli yaşarım"
+                ]
+            },
+            {
+                question: "Evcil hayvan konusunda?",
+                options: [
+                    "A) Kesinlikle istiyorum, hayvan severim",
+                    "B) İstiyorum ama şartlar uygunsa",
+                    "C) Kararsızım, duruma göre",
+                    "D) İstemiyorum, sorumluluk almak zor",
+                    "E) Hiç düşünmedim"
+                ]
+            },
+            {
+                question: "Kitap okuma alışkanlığınız?",
+                options: [
+                    "A) Düzenli okur, kitap kurdu",
+                    "B) Ara sıra, ilgimi çeken konular",
+                    "C) Sadece tatillerde okurum",
+                    "D) E-kitap ve audiobook tercih ederim",
+                    "E) Hiç okumam, başka hobiler"
+                ]
+            },
+            {
+                question: "Romantizm anlayışınız?",
+                options: [
+                    "A) Klasik romantizm, çiçek hediye",
+                    "B) Spontane sürprizler, yaratıcı jestler",
+                    "C) Pratik romantizm, birlikte vakit",
+                    "D) Duygusal paylaşım, derin sohbetler",
+                    "E) Modern romantizm, teknoloji destekli"
+                ]
+            },
+            {
+                question: "Temizlik ve hijyen konusunda?",
+                options: [
+                    "A) Çok titiz, her detaya dikkat",
+                    "B) Düzenli ve sistemli temizlik",
+                    "C) Gerektiği kadar, abartmam",
+                    "D) Doğal ürünler, çevre dostu",
+                    "E) Fazla takılmam, yaşanabilir seviye"
+                ]
+            },
+            {
+                question: "Zaman yönetimi konusunda?",
+                options: [
+                    "A) Çok disiplinli, program yaparım",
+                    "B) Genel olarak organize olurum",
+                    "C) Esnek yaklaşım, duruma göre",
+                    "D) Spontane yaşarım, plan yapmam",
+                    "E) Sürekli geç kalırım, zaman sorunu"
+                ]
+            },
+            {
+                question: "Sevgiliniz sizinle plan yapmadı, arkadaşınızla plan yaptınız. Ama sevgiliniz aniden sizinle görüşmek istediğini söyledi. Ne yaparsınız?",
+                options: [
+                    "A) Arkadaşımla olan planımı iptal eder, sevgilimle görüşürüm",
+                    "B) Arkadaşıma durumu açıklar, anlayış göstermesini beklerim",
+                    "C) Arkadaşımla planımı sürdürür, sevgilimle sonra görüşürüm",
+                    "D) Her ikisini de memnun edecek ortak bir çözüm ararım",
+                    "E) Sevgilime kızar, böyle ani planlar yapmamamasını söylerim"
+                ]
+            },
+            {
+                question: "Sevgilinizin eski sevgilisiyle arkadaş kalması konusunda ne düşünürsünüz?",
+                options: [
+                    "A) Kesinlikle kabul etmem, rahatsız olurum",
+                    "B) Sınırlar koyarak kabul edebilirim",
+                    "C) Güveniyorsam sorun yaşamam",
+                    "D) Benim de aynı hakka sahip olmam şartıyla",
+                    "E) Tamamen normal karşılarım"
+                ]
+            },
+            {
+                question: "Bir ilişkide sevgiliniz size artık eskisi gibi zaman ayırmadığını ve hep böyle sizi geçiştirdiğini hissettiğinizde, örneğin telefonunu aradığınızda bulunduğu ortamda size 'ne aşkım', 'ne sevgilim', 'ne canım' hiçbir şey konuşmayıp 'ben seni arayayım mı' gibi bir kelime kullandığında ne düşünürdünüz?",
+                options: [
+                    "A) Büyük ihtimalle bir şeyler çeviriyor",
+                    "B) Her zamanki hali derim, aman konuyu uzatmayayım derim, kapatırım",
+                    "C) Bir düşünürüm, çünkü yaptığı hiç hoş bir şey değil, bana konumunu niye söylemedi mesela gibi düşünürüm",
+                    "D) Galiba ikinci ya da üçüncü ilişki olarak beni görüyor diye bakarım",
+                    "E) Bir bahane bulur ayrılırım, bana değer vermeyen hayatımda kalmasın derim"
+                ]
+            },
+            {
+                question: "Sevgiliniz size yalan söylediğini öğrendiniz (küçük bir konuda). Tepkiniz?",
+                options: [
+                    "A) Çok kızar, güvenimi kaybederim",
+                    "B) Konuşur, neden yalan söylediğini anlamaya çalışırım",
+                    "C) Küçük yalanları normal karşılarım",
+                    "D) Üzülür ama affederim",
+                    "E) Ben de bazen yalan söylediğim için anlayış gösteririm"
+                ]
+            },
+            {
+                question: "Sevgilinizin ailesini sevmiyorsunuz. Bu durumda ne yaparsınız?",
+                options: [
+                    "A) Sevgilime açıkça söyler, daha az görüşmesini isterim",
+                    "B) Saygılı davranır ama mesafeli dururum",
+                    "C) Sevgilim için kendimi zorlar, iyi geçinmeye çalışırım",
+                    "D) Durumu kabul eder, ailesiyle ilgili konuşmam",
+                    "E) Zamanla değişeceğini umarak sabır gösteririm"
+                ]
+            },
+            {
+                question: "Sevgilinizin Instagram ve Whatsapp'a gelen mesajlarla ilgili düşünceleriniz nelerdir?",
+                options: [
+                    "A) Instagram hesabı bende de açık. Sık sık kontrol ederim. Whatsapp'ına mutlaka canım istediğinde alıp bakarım",
+                    "B) Çok fazla takılmam, güveniyorum ve herhangi bir sorun olacağını düşünmem",
+                    "C) Halinden ve davranışlarından şüphelenirsem telefonunu isterim ve kurcalarım",
+                    "D) Ben rahat bir insanım ve hiç bu tarz şeylere karışmam",
+                    "E) Canımı sıkarsa telefonu eğer alıp didik didik her yerine tek tek bakarım ve ona hiç buna baktığımı belli bile etmem"
+                ]
+            },
+            {
+                question: "Sevgilin arkadaşlarınla buluşacağını söyledi ve akşamleyin gitti. İki saat boyunca sana hiçbir şekilde yazmadı ve ne story attı ne sana herhangi bir görsel attı. Ve bunun sonucunda kafanda nasıl bir düşünce oluşur?",
+                options: [
+                    "A) Arkadaşlarıyla sık sık buluşunca fotoğraf attığı için atmadığından dolayı bir tuhaf olurum",
+                    "B) Çok takılmam yani ben ona güveniyorum o ne yaptığını biliyordur",
+                    "C) Şüphelenirim ve arkasında bir iş çevirip çevirmediğini kontrol ederim",
+                    "D) İki saat boyunca bana neden uzak kalıp hiçbir şekilde iletişim kurmadığını ve vardığını ettiğini bana söylemediğini onun yüzüne kalkarım",
+                    "E) İçimden bir ses bu kesin bir şeyler çeviriyor hissini uyandırır"
+                ]
+            },
+            {
+                question: "Sevgilinizle her şey güzel giderken bir gün ayrıldınız ve aradan bir zaman geçmiş ve siz yolda yürürken sevgilinizi başka biriyle görüyorsunuz. Ama bir bakıyorsunuz, aynı maymun gibi biriyle sevgili olmuş. Ne düşünürsünüz?",
+                options: [
+                    "A) Allah'a havale ediyorum demiştim. Allah da demek ki bunun karşılığını vermiş derim",
+                    "B) Zaten kendisi de aynı maymun gibi birisi olduğu için tencere yuvarlanmış kapağını bulmuş derim",
+                    "C) Gerçekten körsün ve benim gibi birinin değerini bilemedin derim",
+                    "D) İçimdeki ses onu hala sevdiğimi söyleyip içten içe ona karşı tekrar barışma isteği doğabilir",
+                    "E) Onların inadına önlerinden yürüyerek, kendimi göstererek yanlarından geçerdim"
+                ]
+            },
+            {
+                question: "Sevgiliniz, sizin en yakın arkadaşınızla sizinle olan samimiyetinizden daha fazla espriler ve kahkahalar atıp ortamlarda böyle daha bir içli dışlı olduğunu görsenez ne yaparsınız?",
+                options: [
+                    "A) Bakışlarımla sevgilimin ağzına sıçarım",
+                    "B) Çok sorun etmem. Onların arasında arkadaşlıktan öteye bir şey olmayacağını düşünüyorum",
+                    "C) Buna çok sinirlenirim. Arkadaşımı ve sevgilimi bu konuda uyarırım",
+                    "D) Baktım gidişat sürekli böyle oluyorsa ayrılmayı bile göze alabilirim",
+                    "E) Kıskanırım ve deli olurum, çıldırırım"
+                ]
+            },
+            {
+                question: "Bir ilişkide bunlardan hangilerini yaparsın?",
+                options: [
+                    "A) Ben pek aramam. Çoğunlukla hep o arar, o arasın",
+                    "B) Daha çok arayan taraf ben olurum. Ben sorarım, merak ederim",
+                    "C) Bazen ben ararım, bazen o arar. Eşit bir seviyede birbirimizi sorarız",
+                    "D) Ne ben ararım, ne o arar. Sabah mesajlaşırız, akşamleyin akşama doğru tekrardan iletişim kurarız",
+                    "E) Mesajlaşmayı hiç sevmiyorum. Sadece konuşmak istiyorum"
+                ]
+            },
+            {
+                question: "Sevgiliniz sizin hobinizi/ilgi alanınızı desteklemiyor. Ne yaparsınız?",
+                options: [
+                    "A) Hobimi bırakır, ilişkiye odaklanırım",
+                    "B) İkisini de dengelemeye çalışırım",
+                    "C) Hobime devam eder, sevgilimin alışmasını beklerim",
+                    "D) Sevgilimle konuşur, anlayış göstermesini isterim",
+                    "E) Bu konuda uyumsuzluk varsa ilişkiyi sorguları"
+                ]
+            },
+            {
+                question: "Birlikte zombilerin bastığı bir dünyada kalsak ne yapardık?",
+                options: [
+                    "A) Marketi yağmalayıp tüm cipsleri toplardım",
+                    "B) Zombilerle arkadaş olup aramıza katardım",
+                    "C) Ev yapmaya çalışıp sevgilimle kavga edip yarım bırakırdık",
+                    "D) TikTok'a zombilerle dans challenge yapıp sevgilimle video çekerdim",
+                    "E) Hiç uğraşamazdım, bizi de ısırın da kurtulalım derdim"
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+        let letterCounts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('questionScreen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('progress').textContent = Math.round(((currentQuestion + 1) / 50) * 100);
+            document.getElementById('progressBar').style.width = `${((currentQuestion + 1) / 50) * 100}%`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                const letter = String.fromCharCode(65 + index); // A, B, C, D, E
+                
+                button.className = 'w-full p-4 text-left bg-gray-50 hover:bg-red-50 border-2 border-transparent hover:border-red-300 rounded-xl transition-all duration-300 font-medium flex items-center';
+                
+                // Harf rozeti ekle
+                const letterBadge = document.createElement('div');
+                letterBadge.className = 'letter-badge';
+                letterBadge.style.backgroundColor = getLetterColor(letter);
+                letterBadge.textContent = letter;
+                
+                const optionText = document.createElement('span');
+                optionText.textContent = option;
+                
+                button.appendChild(letterBadge);
+                button.appendChild(optionText);
+                button.onclick = () => selectAnswer(letter, option);
+                container.appendChild(button);
+            });
+        }
+
+        function getLetterColor(letter) {
+            const colors = {
+                'A': '#ff6b6b',
+                'B': '#4ecdc4', 
+                'C': '#45b7d1',
+                'D': '#96ceb4',
+                'E': '#feca57'
+            };
+            return colors[letter] || '#gray';
+        }
+
+        function getMusicRecommendation(dominantLetter, percentage) {
+            const musicLibrary = {
+                'A': {
+                    '0-10': { song: "🎵 Hakan Altun - Bana Göresin", message: "Mükemmel uyum! A tipi kişilik için ideal şarkı." },
+                    '11-20': { song: "🎵 Çağla, Doğu Swag - Seni Düşündüm", message: "İyi uyum seviyesi, A tipi için güzel bir seçim." },
+                    '21-30': { song: "🎵 Ferdi Özbeğen - Dönsen Bile", message: "Orta uyum, A tipi duygularınızı yansıtıyor." },
+                    '31-40': { song: "🎵 Onurcan Özcan - Yalnızlığın Ezgisi", message: "Düşük uyum, A tipi için düşündürücü şarkı." },
+                    '41+': { song: "🎵 Ümit Besen, Bora Duman - Nikah Masası", message: "Çok düşük uyum, A tipi için uyarı niteliğinde." }
+                },
+                'B': {
+                    '0-10': { song: "🎵 Tarkan - Beni Çok Sev", message: "Mükemmel uyum! B tipi kişilik için ideal şarkı." },
+                    '11-20': { song: "🎵 Sibel Can - Kış Masalı", message: "İyi uyum seviyesi, B tipi için güzel bir seçim." },
+                    '21-30': { song: "🎵 Kurtuluş Kuş, Feryal Sepin, Burak Bulut - Karalaya Karalaya", message: "Orta uyum, B tipi duygularınızı yansıtıyor." },
+                    '31-40': { song: "🎵 Sakiler - Canıma Minnet", message: "Düşük uyum, B tipi için düşündürücü şarkı." },
+                    '41+': { song: "🎵 Linet - Hatıram Olsun", message: "Çok düşük uyum, B tipi için uyarı niteliğinde." }
+                },
+                'C': {
+                    '0-10': { song: "🎵 Reynmen - Çatma Yarim", message: "Mükemmel uyum! C tipi kişilik için ideal şarkı." },
+                    '11-20': { song: "🎵 Tan Taşçı - Yok Başka Hayalim", message: "İyi uyum seviyesi, C tipi için güzel bir seçim." },
+                    '21-30': { song: "🎵 Melike Şahin - Firuza", message: "Orta uyum, C tipi duygularınızı yansıtıyor." },
+                    '31-40': { song: "🎵 Melek Mosso - Vazgeç Gönlüm", message: "Düşük uyum, C tipi için düşündürücü şarkı." },
+                    '41+': { song: "🎵 Buray - Seni Sevmiyorum Artık", message: "Çok düşük uyum, C tipi için uyarı niteliğinde." }
+                },
+                'D': {
+                    '0-10': { song: "🎵 Koray Avcı - Aşk Sana Benzer", message: "Mükemmel uyum! D tipi kişilik için ideal şarkı." },
+                    '11-20': { song: "🎵 Melike Şahin - Gönül", message: "İyi uyum seviyesi, D tipi için güzel bir seçim." },
+                    '21-30': { song: "🎵 Sıla - Yoruldum", message: "Orta uyum, D tipi duygularınızı yansıtıyor." },
+                    '31-40': { song: "🎵 Demet Akalın - Afedersin", message: "Düşük uyum, D tipi için düşündürücü şarkı." },
+                    '41+': { song: "🎵 Ebru Gündeş - Tanrım", message: "Çok düşük uyum, D tipi için uyarı niteliğinde." }
+                },
+                'E': {
+                    '0-10': { song: "🎵 İrem Derici - Kalbimin Tek Sahibine", message: "Mükemmel uyum! E tipi kişilik için ideal şarkı." },
+                    '11-20': { song: "🎵 Ceylan Köse, Yusuf Demirkol - Ben Seni Öyle Sevdim", message: "İyi uyum seviyesi, E tipi için güzel bir seçim." },
+                    '21-30': { song: "🎵 Zara - Dilenci", message: "Orta uyum, E tipi duygularınızı yansıtıyor." },
+                    '31-40': { song: "🎵 Melek Mosso - Sabahçı Kahvesi", message: "Düşük uyum, E tipi için düşündürücü şarkı." },
+                    '41+': { song: "🎵 İsmail YK - Allah Belanı Versin", message: "Çok düşük uyum, E tipi için uyarı niteliğinde." }
+                }
+            };
+
+            let range;
+            if (percentage >= 0 && percentage <= 10) range = '0-10';
+            else if (percentage >= 11 && percentage <= 20) range = '11-20';
+            else if (percentage >= 21 && percentage <= 30) range = '21-30';
+            else if (percentage >= 31 && percentage <= 40) range = '31-40';
+            else range = '41+';
+
+            return musicLibrary[dominantLetter][range];
+        }
+
+        function getMusicForLetterAndRange(letter, range) {
+            const musicLibrary = {
+                'A': {
+                    '0-10': "Hakan Altun - Bana Göresin",
+                    '11-20': "Çağla, Doğu Swag - Seni Düşündüm",
+                    '21-30': "Ferdi Özbeğen - Dönsen Bile",
+                    '31-40': "Onurcan Özcan - Yalnızlığın Ezgisi",
+                    '41+': "Ümit Besen, Bora Duman - Nikah Masası"
+                },
+                'B': {
+                    '0-10': "Tarkan - Beni Çok Sev",
+                    '11-20': "Sibel Can - Kış Masalı",
+                    '21-30': "Kurtuluş Kuş, Feryal Sepin, Burak Bulut - Karalaya Karalaya",
+                    '31-40': "Sakiler - Canıma Minnet",
+                    '41+': "Linet - Hatıram Olsun"
+                },
+                'C': {
+                    '0-10': "Reynmen - Çatma Yarim",
+                    '11-20': "Tan Taşçı - Yok Başka Hayalim",
+                    '21-30': "Melike Şahin - Firuze",
+                    '31-40': "Melek Mosso - Vazgeç Gönlüm",
+                    '41+': "Buray - Seni Sevmiyorum Artık"
+                },
+                'D': {
+                    '0-10': "Koray Avcı - Aşk Sana Benzer",
+                    '11-20': "Melike Şahin - Gönül",
+                    '21-30': "Sıla - Yoruldum",
+                    '31-40': "Demet Akalın - Afedersin",
+                    '41+': "Ebru Gündeş - Tanrım"
+                },
+                'E': {
+                    '0-10': "İrem Derici - Kalbimin Tek Sahibine",
+                    '11-20': "Ceylan Köse, Yusuf Demirkol - Ben Seni Öyle Sevdim",
+                    '21-30': "Zara - Dilenci",
+                    '31-40': "Melek Mosso - Sabahçı Kahvesi",
+                    '41+': "İsmail YK - Allah Belanı Versin"
+                }
+            };
+            return musicLibrary[letter][range];
+        }
+
+        function selectAnswer(letter, answer) {
+            answers.push({
+                question: currentQuestion,
+                letter: letter,
+                answer: answer
+            });
+            
+            letterCounts[letter]++;
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                setTimeout(() => {
+                    showQuestion();
+                }, 300);
+            } else {
+                setTimeout(() => {
+                    showResult();
+                }, 300);
+            }
+        }
+
+        function showResult() {
+            document.getElementById('questionScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            
+            calculateResults();
+        }
+
+        function calculateResults() {
+            const totalQuestions = questions.length;
+            
+            // Alfabetik yüzdeleri hesapla
+            const letterPercentages = {};
+            Object.keys(letterCounts).forEach(letter => {
+                letterPercentages[letter] = Math.round((letterCounts[letter] / totalQuestions) * 100);
+            });
+            
+            // Yüzdeleri göster
+            const container = document.getElementById('letterPercentages');
+            container.innerHTML = '';
+            
+            Object.keys(letterPercentages).forEach(letter => {
+                const percentage = letterPercentages[letter];
+                const div = document.createElement('div');
+                div.className = 'bg-gray-50 p-4 rounded-xl';
+                
+                div.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="letter-badge" style="background-color: ${getLetterColor(letter)}; margin-right: 12px;">
+                                ${letter}
+                            </div>
+                            <span class="font-semibold">${letter} Seçeneği</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-32 bg-gray-200 rounded-full h-3 mr-3">
+                                <div class="h-3 rounded-full" style="width: ${percentage}%; background-color: ${getLetterColor(letter)};"></div>
+                            </div>
+                            <span class="font-bold text-lg">${percentage}%</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(div);
+            });
+            
+            // Genel uyum skoru hesapla (en yüksek yüzde)
+            const maxPercentage = Math.max(...Object.values(letterPercentages));
+            const dominantLetter = Object.keys(letterPercentages).find(key => letterPercentages[key] === maxPercentage);
+            
+            document.getElementById('overallScore').textContent = `${maxPercentage}% (${dominantLetter})`;
+            
+            // Uyum seviyesi belirle
+            let level, message;
+            if (maxPercentage >= 60) {
+                level = "Çok Uyumlu Profil";
+                message = `${dominantLetter} seçeneğinde çok güçlü tercihleriniz var! Sevgilinizin de aynı harfte yüksek yüzde alması uyumunuz için kritik.`;
+            } else if (maxPercentage >= 40) {
+                level = "Belirgin Tercih Profili";
+                message = `${dominantLetter} seçeneğinde belirgin eğiliminiz var. Sevgilinizle karşılaştırın!`;
+            } else if (maxPercentage >= 30) {
+                level = "Dengeli Tercih Profili";
+                message = "Tercihleriniz dengeli dağılmış. Sevgilinizin sonuçlarıyla detaylı karşılaştırma yapın.";
+            } else {
+                level = "Çeşitli Tercih Profili";
+                message = "Çok çeşitli tercihlere sahipsiniz. Bu zenginlik uyum analizi için önemli!";
+            }
+
+            // Müzik önerisi ekle
+            const musicRecommendation = getMusicRecommendation(dominantLetter, maxPercentage);
+            const musicDiv = document.createElement('div');
+            musicDiv.className = 'mt-4 p-4 bg-purple-50 border-l-4 border-purple-400 rounded-lg';
+            
+            musicDiv.innerHTML = `
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.369 4.369 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-purple-800">🤖 ${dominantLetter} Tipi İçin Yapay Zeka Özel Müzik Önerisi</h3>
+                        <div class="mt-2 text-sm text-purple-700">
+                            <p><strong>Yapay zeka sizin için özel olarak buldu:</strong></p>
+                            <p class="font-semibold text-purple-900">${musicRecommendation.song}</p>
+                            <p class="text-xs text-purple-600 mt-1">🎯 Bu müzik, ${dominantLetter} tipi kişiliğiniz ve uyum yüzdeniz analiz edilerek özel olarak seçildi!</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('compatibilityLevel').textContent = level;
+            document.getElementById('compatibilityMessage').textContent = message + "\n\nKendi çıkan sonucunuzu sevgilinizin çıkan sonucuyla birbirinden çıkartarak aldığınız sonuca göre, yüzdelik dilimlerine göre şarkınızı bulabilirsiniz.";
+            document.getElementById('compatibilityMessage').parentNode.appendChild(musicDiv);
+            
+            // En uyumlu konuları göster
+            showTopMatches();
+            
+            // Baskın tip için müzik önerilerini göster
+            showMusicRecommendations(dominantLetter);
+        }
+
+        function showTopMatches() {
+            const topMatchesContainer = document.getElementById('topMatches');
+            topMatchesContainer.innerHTML = '';
+            
+            // En çok seçilen harfleri bul
+            const sortedLetters = Object.keys(letterCounts).sort((a, b) => letterCounts[b] - letterCounts[a]);
+            const topLetters = sortedLetters.slice(0, 3);
+            
+            topLetters.forEach((letter, index) => {
+                const count = letterCounts[letter];
+                const percentage = Math.round((count / questions.length) * 100);
+                
+                if (percentage > 0) {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center bg-white p-3 rounded-lg border-l-4';
+                    div.style.borderColor = getLetterColor(letter);
+                    
+                    div.innerHTML = `
+                        <div class="letter-badge mr-3" style="background-color: ${getLetterColor(letter)}; width: 30px; height: 30px; font-size: 14px;">
+                            ${letter}
+                        </div>
+                        <div>
+                            <span class="font-semibold">${letter} Seçeneği</span>
+                            <span class="text-gray-600 ml-2">${count} soru (%${percentage})</span>
+                        </div>
+                    `;
+                    
+                    topMatchesContainer.appendChild(div);
+                }
+            });
+        }
+
+        function showMusicRecommendations(dominantLetter) {
+            const musicContainer = document.getElementById('musicRecommendations');
+            
+            const musicHTML = `
+                <div class="text-center mb-4">
+                    <div class="letter-badge mx-auto mb-2" style="background-color: ${getLetterColor(dominantLetter)}; width: 50px; height: 50px; font-size: 24px;">
+                        ${dominantLetter}
+                    </div>
+                    <h4 class="font-bold text-purple-800 text-lg">${dominantLetter} Tipi Müzik Rehberi</h4>
+                    <p class="text-sm text-purple-700 mt-2">Uyum yüzdenize göre önerilen müzikler:</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="bg-white p-3 rounded-lg border-l-4 border-green-400">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-green-800">%0-10 (Mükemmel uyum):</span>
+                            <span class="text-xs text-green-700 font-medium">${getMusicForLetterAndRange(dominantLetter, '0-10')}</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border-l-4 border-blue-400">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-blue-800">%11-20 (İyi uyum):</span>
+                            <span class="text-xs text-blue-700 font-medium">${getMusicForLetterAndRange(dominantLetter, '11-20')}</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border-l-4 border-yellow-400">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-yellow-800">%21-30 (Orta uyum):</span>
+                            <span class="text-xs text-yellow-700 font-medium">${getMusicForLetterAndRange(dominantLetter, '21-30')}</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border-l-4 border-orange-400">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-orange-800">%31-40 (Düşük uyum):</span>
+                            <span class="text-xs text-orange-700 font-medium">${getMusicForLetterAndRange(dominantLetter, '31-40')}</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border-l-4 border-red-400">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold text-red-800">%41+ (Çok düşük uyum):</span>
+                            <span class="text-xs text-red-700 font-medium">${getMusicForLetterAndRange(dominantLetter, '41+')}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <p class="text-xs text-purple-600">💡 Sevgilinizle aynı uyum yüzdesine sahipseniz, o müziği paylaşımınızda kullanabilirsiniz!</p>
+                    <p class="text-xs text-purple-700 mt-2 font-medium">📱 Instagram'da paylaşım yaparken lütfen <strong>@iliskiolcer</strong> etiketiyle bizi de etiketlemeyi lütfen unutmayınız!</p>
+                </div>
+            `;
+            
+            musicContainer.innerHTML = musicHTML;
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            answers = [];
+            letterCounts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        function shareResult() {
+            const maxPercentage = Math.max(...Object.values(letterCounts));
+            const dominantLetter = Object.keys(letterCounts).find(key => letterCounts[key] === maxPercentage);
+            const percentage = Math.round((maxPercentage / questions.length) * 100);
+            
+            const shareText = `💕 Çift Uyum Testi Sonucum! 💕
+
+Ben testimi tamamladım! 🎯
+Sen de bu testi yapıp uyumlu olup olmadığımızı görelim! 
+
+50 soruyla çift uyumumuzu keşfedelim! ✨
+Test linki: ${window.location.href}`;
+
+            // Paylaşım modal'ı oluştur
+            const shareModal = document.createElement('div');
+            shareModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            shareModal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-md mx-4">
+                    <h3 class="text-xl font-bold mb-4 text-center">Sonucu Paylaş 📱</h3>
+                    <div class="space-y-3">
+                        <button onclick="shareToWhatsApp(\`${encodeURIComponent(shareText)}\`); closeShareModal();" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors">
+                            💬 WhatsApp'ta Paylaş
+                        </button>
+                        <button onclick="shareToInstagram(); closeShareModal();" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-colors">
+                            📷 Instagram'da Paylaş
+                        </button>
+                        <button onclick="shareToTwitter(\`${encodeURIComponent(shareText)}\`); closeShareModal();" class="w-full bg-blue-400 text-white py-3 rounded-lg hover:bg-blue-500 transition-colors">
+                            🐦 Twitter'da Paylaş
+                        </button>
+                        <button onclick="takeScreenshot(); closeShareModal();" class="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors">
+                            📸 Ekran Görüntüsü Al
+                        </button>
+                        <button onclick="copyToClipboard(\`${shareText.replace(/`/g, '\\`')}\`); closeShareModal();" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition-colors">
+                            📋 Metni Kopyala
+                        </button>
+                        <button onclick="closeShareModal()" class="w-full bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors">
+                            ❌ Kapat
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(shareModal);
+        }
+
+        function shareToWhatsApp(text) {
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function shareToInstagram() {
+            const text = "Çift uyum testimi yaptım! 💕 Sevgilim de yapsın, uyumumuzu karşılaştıralım!";
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Çift Uyum Testi',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                window.open('https://www.instagram.com/', '_blank');
+                copyToClipboard(text + ' ' + window.location.href);
+                alert('Metin kopyalandı! Instagram\'da paylaşabilirsiniz 📷');
+            }
+        }
+
+        function shareToTwitter(text) {
+            window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+        }
+
+        function takeScreenshot() {
+            alert('📸 Ekran görüntüsü almak için:\n\n• Bilgisayarda: Ctrl+Shift+S (Windows) veya Cmd+Shift+4 (Mac)\n• Telefonda: Güç + Ses kısma tuşları\n\nSonra sosyal medyada paylaşabilirsiniz! 💕');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Sonuç panoya kopyalandı! 📋');
+            });
+        }
+
+        function closeShareModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) modal.remove();
+        }
+
+        function showDetailedAnalysis() {
+            const maxCount = Math.max(...Object.values(letterCounts));
+            const dominantLetter = Object.keys(letterCounts).find(key => letterCounts[key] === maxCount);
+            const dominantPercentage = Math.round((maxCount / questions.length) * 100);
+            
+            // Detaylı analiz modal'ı oluştur
+            const analysisModal = document.createElement('div');
+            analysisModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            
+            let analysisHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-2xl max-h-96 overflow-y-auto">
+                    <h3 class="text-2xl font-bold mb-4 text-center">📊 Detaylı Analiz</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-800 mb-2">📈 Alfabetik Dağılım</h4>
+            `;
+            
+            Object.keys(letterCounts).forEach(letter => {
+                const count = letterCounts[letter];
+                const percentage = Math.round((count / questions.length) * 100);
+                analysisHTML += `
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center">
+                            <div class="letter-badge mr-2" style="background-color: ${getLetterColor(letter)}; width: 25px; height: 25px; font-size: 12px;">
+                                ${letter}
+                            </div>
+                            <span>${letter} Seçeneği</span>
+                        </div>
+                        <span class="font-bold">${count} soru (%${percentage})</span>
+                    </div>
+                `;
+            });
+            
+            analysisHTML += `
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-800 mb-2">🎯 Baskın Tercih</h4>
+                            <p>En çok <strong>${dominantLetter} seçeneğini</strong> tercih ettiniz (%${dominantPercentage})</p>
+                            <p class="text-sm text-green-700 mt-2">Sevgilinizin de aynı harfi yüksek oranda seçmesi uyumunuz için önemli!</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-purple-800 mb-2">🎵 ${dominantLetter} Tipi Müzik Rehberi</h4>
+                            <p class="text-sm text-purple-700 mb-3">Uyum yüzdenize göre önerilen müzikler:</p>
+                            <div class="space-y-2 text-xs text-purple-600">
+                                <div class="flex justify-between">
+                                    <span>%0-10 (Mükemmel uyum):</span>
+                                    <span class="font-semibold">${getMusicForLetterAndRange(dominantLetter, '0-10')}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>%11-20 (İyi uyum):</span>
+                                    <span class="font-semibold">${getMusicForLetterAndRange(dominantLetter, '11-20')}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>%21-30 (Orta uyum):</span>
+                                    <span class="font-semibold">${getMusicForLetterAndRange(dominantLetter, '21-30')}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>%31-40 (Düşük uyum):</span>
+                                    <span class="font-semibold">${getMusicForLetterAndRange(dominantLetter, '31-40')}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>%41+ (Çok düşük uyum):</span>
+                                    <span class="font-semibold">${getMusicForLetterAndRange(dominantLetter, '41+')}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button onclick="closeAnalysisModal()" class="bg-red-500 text-white py-2 px-6 rounded-lg hover:bg-red-600 transition-colors">
+                                ❌ Kapat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            analysisModal.innerHTML = analysisHTML;
+            document.body.appendChild(analysisModal);
+        }
+
+        function closeAnalysisModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) modal.remove();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'974b68e40480d5f7',t:'MTc1NjEyODI2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
